@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS_MOBILES // SORT_LOGIC_CORE</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-red: #ff0055;
+            --bg: #050505;
+            --panel: rgba(255, 255, 255, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* --- BACKGROUND TECH GRID --- */
+        .tech-bg {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(0, 242, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 255, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+        }
+
+        .main-frame {
+            width: 950px;
+            background: var(--panel);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.8);
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 12px;
+            letter-spacing: 8px;
+            margin-bottom: 40px;
+            color: var(--neon-blue);
+        }
+
+        /* --- VISUALIZER --- */
+        #array-container {
+            height: 250px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .bar {
+            width: 50px;
+            background: #222;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            border-radius: 5px 5px 0 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .bar-val {
+            margin-top: -30px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* --- DYNAMIC STATES --- */
+        .greater { 
+            background: var(--neon-red) !important; 
+            box-shadow: 0 0 30px var(--neon-red); 
+            transform: scaleY(1.05);
+        }
+        .lesser { 
+            background: var(--neon-blue) !important; 
+            box-shadow: 0 0 30px var(--neon-blue); 
+            transform: scaleY(0.95);
+        }
+        .sorted { background: #00ff41 !important; opacity: 0.8; }
+
+        /* --- LOGIC HUD --- */
+        .hud-logic {
+            background: rgba(0,0,0,0.5);
+            padding: 20px;
+            border: 1px dashed var(--neon-blue);
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- INPUT --- */
+        .input-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        input {
+            background: #000;
+            border: 1px solid #333;
+            color: var(--neon-blue);
+            padding: 15px;
+            width: 400px;
+            font-family: 'JetBrains Mono';
+            outline: none;
+        }
+
+        button {
+            background: var(--neon-blue);
+            color: #000;
+            border: none;
+            padding: 0 30px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tech-bg"></div>
+
+    <div class="main-frame">
+        <h1>BUBBLE_SORT // COMPARISON_ENGINE</h1>
+
+        <div id="array-container">
+            </div>
+
+        <div class="hud-logic" id="logic-text">
+            SYSTEM_IDLE: AWAITING_ARRAY_DATA
+        </div>
+
+        <div class="input-group">
+            <input type="text" id="nums" placeholder="Enter values (e.g., 45, 12, 89, 3, 27)">
+            <button onclick="startVisualSort()">Run Logic</button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * QUESTION 6: BUBBLE SORT WITH COMPARATIVE VISUALS
+         */
+        async function bubbleSort(arr) {
+            let n = arr.length;
+            let bars = document.getElementsByClassName('bar');
+            let logicHUD = document.getElementById('logic-text');
+
+            for (let i = 0; i < n; i++) {
+                for (let j = 0; j < n - i - 1; j++) {
+                    
+                    // Reset all bars to neutral first
+                    resetBarColors(bars);
+
+                    // IDENTIFY GREATER VS LESSER
+                    let idxGreater = arr[j] > arr[j+1] ? j : j+1;
+                    let idxLesser = arr[j] > arr[j+1] ? j+1 : j;
+
+                    bars[idxGreater].classList.add('greater');
+                    bars[idxLesser].classList.add('lesser');
+
+                    logicHUD.innerHTML = `COMPARING: <span style="color:var(--neon-red)">${arr[idxGreater]}</span> &gt; <span style="color:var(--neon-blue)">${arr[idxLesser]}</span>`;
+
+                    await new Promise(r => setTimeout(r, 600));
+
+                    if (arr[j] > arr[j+1]) {
+                        logicHUD.innerHTML = `CONDITION TRUE: <span style="color:var(--neon-red)">SWAPPING ELEMENTS</span>`;
+                        
+                        // Execute Swap
+                        let temp = arr[j];
+                        arr[j] = arr[j+1];
+                        arr[j+1] = temp;
+
+                        // Update visuals immediately
+                        updateBars(arr);
+                        await new Promise(r => setTimeout(r, 400));
+                    } else {
+                        logicHUD.innerHTML = `CONDITION FALSE: <span style="color:#00ff41">POSITION VALID</span>`;
+                        await new Promise(r => setTimeout(r, 400));
+                    }
+                }
+                // Mark the last element as sorted
+                bars[n - i - 1].classList.add('sorted');
+            }
+            logicHUD.innerHTML = "ARRAY_FULLY_OPTIMIZED";
+            resetBarColors(bars, true);
+        }
+
+        function startVisualSort() {
+            const input = document.getElementById('nums').value;
+            const data = input.split(',').map(n => parseInt(n.trim())).filter(n => !isNaN(n));
+            
+            if(data.length < 2) return alert("Enter at least 2 numbers");
+            
+            renderBars(data);
+            bubbleSort(data);
+        }
+
+        function renderBars(arr) {
+            const container = document.getElementById('array-container');
+            container.innerHTML = '';
+            const max = Math.max(...arr);
+            arr.forEach(val => {
+                const bar = document.createElement('div');
+                bar.className = 'bar';
+                bar.style.height = `${(val/max) * 200 + 20}px`;
+                bar.innerHTML = `<span class="bar-val">${val}</span>`;
+                container.appendChild(bar);
+            });
+        }
+
+        function updateBars(arr) {
+            const bars = document.getElementsByClassName('bar');
+            const max = Math.max(...arr);
+            for(let i=0; i<arr.length; i++) {
+                bars[i].style.height = `${(arr[i]/max) * 200 + 20}px`;
+                bars[i].querySelector('.bar-val').innerText = arr[i];
+            }
+        }
+
+        function resetBarColors(bars, allSorted = false) {
+            for(let bar of bars) {
+                bar.classList.remove('greater');
+                bar.classList.remove('lesser');
+                if(allSorted) bar.classList.add('sorted');
+            }
+        }
+    </script>
+</body>
+</html>

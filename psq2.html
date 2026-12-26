@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS MOBILES // TECH SHOWROOM</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono&display=swap');
+
+        :root {
+            --bg: #0a0a0a;
+            --surface: #141414;
+            --accent: #00f2ff;
+            --border: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --text-muted: #888888;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        nav {
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-weight: 800;
+            letter-spacing: 2px;
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.9rem;
+            font-family: 'JetBrains Mono', monospace;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--text-main); }
+
+        .hero {
+            padding: 100px 5%;
+            text-align: center;
+            background: radial-gradient(circle at center, #111 0%, #0a0a0a 100%);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 50px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(0, 242, 255, 0.1), transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover::before { opacity: 1; }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            z-index: 2;
+            position: relative;
+        }
+
+        .span-2 { grid-column: span 2; }
+
+        .cta-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: var(--accent);
+            color: #000;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            box-shadow: 0 0 20px var(--accent);
+            transform: scale(1.05);
+        }
+
+        .ad-banner {
+            background: linear-gradient(90deg, #00f2ff22, transparent);
+            border-left: 4px solid var(--accent);
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        footer {
+            padding: 80px 5%;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer-logo {
+            font-weight: 800;
+            opacity: 0.5;
+            margin-bottom: 20px;
+        }
+
+        .watermark {
+            position: fixed;
+            bottom: 15px;
+            right: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: 9999;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 900px) {
+            .grid-container { grid-template-columns: 1fr; }
+            .span-2 { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">PS MOBILES</div>
+        <div class="nav-links">
+            <a href="#">Showroom</a>
+            <a href="#">Lab</a>
+            <a href="#">Contact</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Tech Reimagined.</h1>
+        <p>Premium mobile hardware and laboratory-grade restoration services for the digital elite.</p>
+    </header>
+
+    <main class="grid-container">
+        <div class="card span-2">
+            <h3>Laboratory Restoration</h3>
+            <p>We provide industrial-level screen and hardware restoration. Every device is calibrated to factory specifications using advanced diagnostics.</p>
+            <div style="margin-top: 30px; height: 200px; background: #000; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                <img src="t4.jpg" alt="Logo" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.5;">
+            </div>
+            <a href="#" class="cta-btn">Book a Diagnostic</a>
+        </div>
+
+        <div class="card">
+            <h3>Weekly Drop</h3>
+            <div class="ad-banner">
+                <p style="color: var(--accent); font-family: 'JetBrains Mono'; font-size: 0.8rem;">NEW INVENTORY</p>
+                <p><strong>Titanium Series</strong></p>
+                <p style="font-size: 0.8rem;">Limited units available.</p>
+            </div>
+            <div class="ad-banner" style="border-color: #ff3e00; background: #ff3e0011;">
+                <p style="color: #ff3e00; font-family: 'JetBrains Mono'; font-size: 0.8rem;">HOT DEAL</p>
+                <p><strong>Battery Swap</strong></p>
+                <p style="font-size: 0.8rem;">Free optimization included.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Precision</h3>
+            <p>Micron-level accuracy in every repair.</p>
+        </div>
+        <div class="card">
+            <h3>Security</h3>
+            <p>End-to-end data protection guaranteed.</p>
+        </div>
+        <div class="card">
+            <h3>Support</h3>
+            <p>24/7 technical assistance for members.</p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-logo">PS MOBILES // 2026</div>
+        <p style="color: var(--text-muted); font-size: 0.8rem;">&copy; COPYRIGHTS RESERVED BY PERINBAMSABU.</p>
+    </footer>
+
+    <div class="watermark">perinbamsabu</div>
+
+    <script>
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--x', `${x}px`);
+                card.style.setProperty('--y', `${y}px`);
+            });
+        });
+    </script>
+</body>
+</html>

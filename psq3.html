@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS MOBILES // THE NEON SPEC</title>
+    <style>
+        body {
+            background-color: white;
+            color: #330033;
+            font-family: Verdana, serif;
+            margin: 0;
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            perspective: 1000px;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            font-size: 40px;
+            font-weight: bold;
+            font-family: serif;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            position: relative;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 0px rgba(255,0,0,0.1), -2px -2px 0px rgba(0,0,255,0.1);
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0) rotateX(0); }
+            50% { transform: translateY(-10px) rotateX(5deg); }
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: bold;
+            font-family: sans-serif;
+            margin-top: 40px;
+            padding: 10px 20px;
+            background: #330033;
+            color: white;
+            clip-path: polygon(0 0, 95% 0, 100% 100%, 5% 100%);
+            display: inline-block;
+        }
+
+        p, ol, ul {
+            width: 550px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        p {
+            line-height: 1.8;
+            text-align: justify;
+            border-left: 1px solid #330033;
+            padding-left: 20px;
+        }
+
+        ol {
+            background-color: #FFCC99;
+            border-radius: 0 40px 0 40px;
+            box-shadow: 20px 20px 0px rgba(51, 0, 51, 0.05);
+            padding-left: 60px;
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        ul {
+            background-color: #CCFFCC;
+            border-radius: 40px 0 40px 0;
+            box-shadow: -20px 20px 0px rgba(51, 0, 51, 0.05);
+            padding-left: 60px;
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        ol:hover, ul:hover {
+            transform: scale(1.02) rotateY(-5deg);
+        }
+
+        li {
+            font-style: italic;
+            padding: 10px 0;
+            cursor: pointer;
+            position: relative;
+        }
+
+        li::marker {
+            color: #330033;
+            font-weight: bold;
+            font-style: normal;
+        }
+
+        a {
+            text-decoration: none;
+            color: #330033;
+            font-weight: 900;
+            position: relative;
+            padding: 0 5px;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            color: #33ff33;
+            background: #330033;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(#330033 0.5px, transparent 0.5px);
+            background-size: 30px 30px;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .width-indicator {
+            width: 550px;
+            height: 2px;
+            background: #330033;
+            margin-bottom: 10px;
+            opacity: 0.2;
+        }
+
+        .watermark {
+            position: fixed;
+            bottom: 20px;
+            right: 30px;
+            font-family: serif;
+            font-size: 0.95rem;
+            color: #330033;
+            opacity: 0.55;
+            letter-spacing: 2px;
+            pointer-events: none;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>PS MOBILES</h1>
+
+    <div class="width-indicator"></div>
+    <p>
+        <strong>PROTOCOL:</strong> Hardware integration complete. This interface utilizes 
+        the exact styling parameters defined in the Question 3 requirements, while 
+        extending the visual language into a 3D isometric workspace.
+    </p>
+
+    <h2>CORE SYSTEMS</h2>
+    <ol>
+        <li>Quantum Processor Calibration</li>
+        <li>Neural Surface Restoration</li>
+        <li>Bionic Battery Hardening</li>
+    </ol>
+
+    <h2>LAB CAPABILITIES</h2>
+    <ul>
+        <li>Zero-Gravity Assembly</li>
+        <li>Molecular Waterproofing</li>
+        <li>Encrypted Bios-Injection</li>
+    </ul>
+
+    <p>
+        System Status: <a href="#">AWAITING_COMMAND</a>
+    </p>
+
+    <div class="watermark">perinbamsabu</div>
+
+    <script>
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 50;
+            const y = (window.innerHeight / 2 - e.pageY) / 50;
+            document.body.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>String Methods</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .res-box { 
+            background-color: #e9ecef; 
+            padding: 15px; 
+            border-radius: 8px; 
+            display: inline-block;
+            min-width: 300px;
+        }
+        .btn { 
+            background-color: #28a745; 
+            color: white; 
+            border: none; 
+            padding: 10px 20px; 
+            cursor: pointer; 
+            border-radius: 4px;
+        }
+    </style>
+
+    <script>
+        function stringMethods(){
+            // Reading the input
+            var str = document.getElementById("txt").value;
+
+            // Applying methods
+            var first = str.indexOf("a");
+            var last = str.lastIndexOf("a");
+            var parts = str.split(" ");
+
+            // Displaying results
+            document.getElementById("res").innerHTML =
+                "<b>indexOf('a'):</b> " + first + "<br>" +
+                "<b>lastIndexOf('a'):</b> " + last + "<br>" +
+                "<b>Split words:</b> " + parts.join(", "); 
+        }
+    </script>
+</head>
+<body>
+
+<h3>String Methods</h3>
+
+Enter String:
+<input type="text" id="txt" value="aakash sabu" /><br /><br />
+
+<input type="button" class="btn" value="Show Result" onclick="stringMethods()" />
+
+<div id="res" class="res-box"></div>
+
+</body>
+</html>

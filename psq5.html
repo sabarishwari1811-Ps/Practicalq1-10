@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS_MOBILES // DECRYPTOR_X</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+        :root {
+            --hacker-green: #00ff41;
+            --hacker-dim: rgba(0, 255, 65, 0.15);
+            --hacker-bg: #030303;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--hacker-bg);
+            color: var(--hacker-green);
+            font-family: 'Share Tech Mono', monospace;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- BACKGROUND MATRIX ANIMATION --- */
+        #matrix-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            opacity: 0.15;
+        }
+
+        /* --- TOP HUD --- */
+        .hud-top {
+            padding: 20px;
+            border-bottom: 1px solid var(--hacker-dim);
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            letter-spacing: 2px;
+            background: rgba(0,0,0,0.8);
+        }
+
+        /* --- MAIN TERMINAL WORKSPACE --- */
+        .terminal-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            flex-grow: 1;
+            gap: 1px;
+            background: var(--hacker-dim);
+        }
+
+        .workspace {
+            background: rgba(5, 5, 5, 0.9);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* --- THE CRUNCHER --- */
+        .big-number {
+            font-size: 12rem;
+            line-height: 1;
+            text-shadow: 0 0 30px var(--hacker-green);
+            margin-bottom: 10px;
+        }
+
+        .proof-window {
+            width: 100%;
+            max-width: 600px;
+            background: #000;
+            border: 1px solid var(--hacker-green);
+            padding: 20px;
+            min-height: 100px;
+            position: relative;
+            box-shadow: inset 0 0 15px var(--hacker-dim);
+        }
+
+        .proof-window::before {
+            content: 'LIVE_PROOF_ACCUMULATOR';
+            position: absolute;
+            top: -10px; left: 10px;
+            background: var(--hacker-bg);
+            padding: 0 10px;
+            font-size: 10px;
+        }
+
+        #proof-math {
+            font-size: 1.5rem;
+            word-wrap: break-word;
+            color: #fff;
+        }
+
+        /* --- THE CAPTURE VAULT --- */
+        .vault {
+            background: #000;
+            padding: 20px;
+            border-left: 1px solid var(--hacker-dim);
+            overflow-y: auto;
+        }
+
+        .vault-title {
+            font-size: 12px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--hacker-green);
+            padding-bottom: 5px;
+        }
+
+        .captured-item {
+            border: 1px solid var(--hacker-green);
+            padding: 15px;
+            margin-bottom: 15px;
+            background: rgba(0, 255, 65, 0.05);
+            animation: glitchIn 0.3s ease;
+        }
+
+        @keyframes glitchIn {
+            0% { transform: skewX(20deg); opacity: 0; }
+            100% { transform: skewX(0deg); opacity: 1; }
+        }
+
+        /* --- BOTTOM CONTROLS --- */
+        .footer-ctrl {
+            padding: 20px;
+            background: #000;
+            border-top: 1px solid var(--hacker-dim);
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            background: transparent;
+            border: 1px solid var(--hacker-green);
+            color: var(--hacker-green);
+            padding: 15px 50px;
+            font-family: 'Share Tech Mono', monospace;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: var(--hacker-green);
+            color: #000;
+            box-shadow: 0 0 20px var(--hacker-green);
+        }
+
+        .scanline {
+            position: fixed;
+            top: 0; width: 100%; height: 5px;
+            background: rgba(0, 255, 65, 0.05);
+            z-index: 1000;
+            pointer-events: none;
+            animation: scanline 8s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { top: 0; } 100% { top: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix-canvas"></canvas>
+    <div class="scanline"></div>
+
+    <div class="hud-top">
+        <div>CORE_ID: PS-MOBILES-LABS</div>
+        <div id="status-text">SYSTEM_AWAITING_INPUT</div>
+        <div>SCAN_RANGE: [1...1000]</div>
+    </div>
+
+    <div class="terminal-grid">
+        <main class="workspace">
+            <div style="font-size: 10px; opacity: 0.5;">CURRENT_DECRYPT_TARGET</div>
+            <div class="big-number" id="n-display">000</div>
+            
+            <div class="proof-window">
+                <div id="proof-math">// STANDBY</div>
+            </div>
+        </main>
+
+        <aside class="vault">
+            <div class="vault-title">EXTRACTED_PERFECT_DATA</div>
+            <div id="vault-list"></div>
+        </aside>
+    </div>
+
+    <footer class="footer-ctrl">
+        <button onclick="igniteBruteforce()">Ignite Bruteforce Scan</button>
+    </footer>
+
+    <script>
+        /**
+         * QUESTION 5: PERFECT NUMBER (HACKER PROOF EDITION)
+         */
+        async function igniteBruteforce() {
+            const nDisplay = document.getElementById('n-display');
+            const proofMath = document.getElementById('proof-math');
+            const vaultList = document.getElementById('vault-list');
+            const statusText = document.getElementById('status-text');
+
+            vaultList.innerHTML = "";
+            statusText.innerText = "CRUNCHING_DATA_STREAM...";
+            statusText.style.color = "white";
+
+            // Loop 1 to 1000 as required
+            for (let i = 1; i <= 1000; i++) {
+                nDisplay.innerText = i;
+                
+                let sum = 0;
+                let divisors = [];
+                
+                // Real-time divisor calculation
+                for (let d = 1; d <= i / 2; d++) {
+                    if (i % d === 0) {
+                        sum += d;
+                        divisors.push(d);
+                        
+                        // UPDATE THE PROOF (Clarity)
+                        // Shows exactly what is happening inside the computer
+                        proofMath.innerText = divisors.join(' + ') + ' = ' + sum;
+                    }
+                }
+
+                if (divisors.length === 0) proofMath.innerText = "NO_PROPER_DIVISORS";
+
+                // Perfect Number Check
+                if (sum === i && i > 0) {
+                    statusText.innerText = ">> PERFECT_ENTRY_CAPTURED <<";
+                    
+                    const div = document.createElement('div');
+                    div.className = 'captured-item';
+                    div.innerHTML = `<strong>VALUE: ${i}</strong><br/>PROOF: ${divisors.join('+')}=${sum}`;
+                    vaultList.prepend(div);
+
+                    await new Promise(r => setTimeout(r, 1000)); // Hacker "discovery" pause
+                    statusText.innerText = "RESUMING_BRUTEFORCE...";
+                }
+
+                // High-speed scan delay
+                await new Promise(r => setTimeout(r, 10));
+            }
+
+            statusText.innerText = "SCAN_COMPLETE_1000_PROCESSED";
+            statusText.style.color = "#00ff41";
+        }
+
+        // --- MATRIX CANVAS EFFECT ---
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const letters = "01PERFECT01";
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function draw() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#00ff41";
+            ctx.font = fontSize + "px monospace";
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(draw, 33);
+    </script>
+</body>
+</html>

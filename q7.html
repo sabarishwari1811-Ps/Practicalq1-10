@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Volume Calculation</title>
+
+    <script type="text/javascript">
+        function calculate(){
+            var r = document.getElementById("val").value;
+            var result = 0;
+
+            if(document.getElementById("sphere").checked)
+                result = (4/3) * 3.14 * r * r * r;
+
+            if(document.getElementById("cylinder").checked)
+                result = 3.14 * r * r * r;
+
+            if(document.getElementById("cube").checked)
+                result = r * r * r;
+
+            document.getElementById("res").innerHTML =
+                "Volume = " + result;
+        }
+    </script>
+</head>
+
+<body>
+
+<h3>Volume Calculation</h3>
+
+Enter value: <input type="text" id="val" /><br /><br />
+
+<input type="radio" id="sphere" name="shape" /> Sphere<br />
+<input type="radio" id="cylinder" name="shape" /> Cylinder<br />
+<input type="radio" id="cube" name="shape" /> Cube<br /><br />
+
+<input type="button" value="Calculate" onclick="calculate()" />
+
+<p id="res"></p>
+
+</body>
+</html>

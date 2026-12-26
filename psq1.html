@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS MOBILES | The Titan Edition</title>
+    <style>
+        /* --- THE TITAN DESIGN SYSTEM --- */
+        :root {
+            --bg-deep: #020617;
+            --electric-cyan: #22d3ee;
+            --deep-royal: #1e40af;
+            --glass: rgba(255, 255, 255, 0.02);
+            --border: rgba(255, 255, 255, 0.08);
+            --ease-hyper: cubic-bezier(0.8, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        
+        body {
+            background-color: var(--bg-deep);
+            color: #f8fafc;
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- THE NEURAL PULSE BACKGROUND --- */
+        .neural-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 10% 10%, rgba(34, 211, 238, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 90% 90%, rgba(30, 64, 175, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        /* --- MAGNETIC HEADER --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .brand-identity {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: -2px;
+            background: linear-gradient(to right, #fff, var(--electric-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links { display: flex; gap: 40px; list-style: none; }
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.6);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            transition: 0.4s var(--ease-hyper);
+        }
+
+        .nav-links a:hover { color: var(--electric-cyan); transform: scale(1.1); }
+
+        /* --- HERO: THE INFINITY ENTRANCE --- */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .titan-logo {
+            width: 160px; height: 160px;
+            border-radius: 40px;
+            margin-bottom: 40px;
+            border: 2px solid var(--border);
+            background: linear-gradient(145deg, rgba(255,255,255,0.05), transparent);
+            box-shadow: 0 0 100px rgba(34, 211, 238, 0.1);
+            animation: titanFloat 8s infinite var(--ease-hyper);
+        }
+
+        @keyframes titanFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-40px) rotate(5deg); }
+        }
+
+        h1 {
+            font-size: clamp(60px, 15vw, 140px);
+            font-weight: 900;
+            line-height: 0.8;
+            letter-spacing: -8px;
+            margin-bottom: 40px;
+            background: linear-gradient(to bottom, #fff, rgba(255,255,255,0.2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- TITAN PANELS --- */
+        .section-container { max-width: 1400px; margin: 0 auto; padding: 100px 5%; }
+
+        .titan-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 100px 80px;
+            margin-bottom: 80px;
+            backdrop-filter: blur(30px);
+            position: relative;
+            overflow: hidden;
+            transition: 0.8s var(--ease-hyper);
+        }
+
+        .titan-card:hover { border-color: var(--electric-cyan); box-shadow: 0 50px 100px rgba(0,0,0,0.5); }
+
+        h2 { font-size: 50px; margin-bottom: 50px; font-weight: 800; letter-spacing: -2px; }
+
+        /* --- WHY CHOOSE US: DYNAMIC GRID --- */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .why-item {
+            padding: 40px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 30px;
+            border-top: 2px solid var(--electric-cyan);
+            transition: 0.5s;
+        }
+
+        .why-item:hover { background: rgba(34, 211, 238, 0.05); transform: translateY(-10px); }
+
+        /* --- BRAND LOGO MATRIX --- */
+        .brand-matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            list-style: none;
+        }
+
+        .brand-node {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            padding: 50px;
+            border-radius: 35px;
+            text-align: center;
+            transition: 0.6s var(--ease-hyper);
+        }
+
+        .brand-node img {
+            width: 80px; height: 80px;
+            margin-bottom: 25px;
+            filter: grayscale(1) invert(1) brightness(0.8);
+            transition: 0.6s;
+        }
+
+        .brand-node:hover {
+            background: #fff;
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .brand-node:hover img { filter: grayscale(0) invert(0); transform: scale(1.2); }
+        .brand-node:hover h3 { color: #000; }
+
+        .brand-node h3 { font-size: 22px; font-weight: 700; transition: 0.3s; }
+
+        /* --- ACCESSORY BAY --- */
+        .acc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            list-style: none;
+        }
+
+        .acc-card {
+            padding: 40px;
+            background: linear-gradient(145deg, rgba(255,255,255,0.03), transparent);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .acc-card::before {
+            content: "✓";
+            position: absolute;
+            top: 20px; right: 20px;
+            color: var(--electric-cyan);
+            font-size: 20px;
+            opacity: 0;
+        }
+
+        .acc-card:hover {
+            border-color: var(--electric-cyan);
+            background: rgba(34, 211, 238, 0.1);
+        }
+
+        .acc-card:hover::before { opacity: 1; }
+
+        .btn-titan {
+            padding: 25px 60px;
+            background: var(--electric-cyan);
+            color: #000;
+            text-decoration: none;
+            font-weight: 900;
+            border-radius: 100px;
+            display: inline-block;
+            transition: 0.5s var(--ease-hyper);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-titan:hover {
+            background: #fff;
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 30px 60px rgba(34, 211, 238, 0.4);
+        }
+
+        footer { text-align: center; padding: 100px 0; opacity: 0.2; letter-spacing: 10px; font-weight: 900; }
+
+    </style>
+</head>
+<body>
+
+    <div class="neural-bg"></div>
+
+    <nav>
+        <div class="brand-identity">PS.MOBILES</div>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="mobiles.html">Mobiles</a></li>
+            <li><a href="accessories.html">Accessories</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <img src="pslogow.png" alt="Titan Logo" class="titan-logo">
+        <h1>BEYOND<br>LEGACY.</h1>
+        <div style="margin-top: 60px;">
+            <a href="#about" class="btn-titan">Launch Showroom</a>
+        </div>
+    </header>
+
+    <div class="section-container">
+        
+        <section class="titan-card" id="about">
+            <h2 style="color: var(--electric-cyan);">Why You Should Choose Us</h2>
+            <div class="why-grid">
+                <div class="why-item">
+                    <h3>Absolute Integrity</h3>
+                    <p style="opacity: 0.6; margin-top: 15px;">Every component and every device is verified through a rigorous 50-point quality check to ensure peak performance.</p>
+                </div>
+                <div class="why-item">
+                    <h3>Elite Support</h3>
+                    <p style="opacity: 0.6; margin-top: 15px;">Our engineers don't just sell; they assist. Get personalized technical consultations for every purchase.</p>
+                </div>
+                <div class="why-item">
+                    <h3>Direct Logic</h3>
+                    <p style="opacity: 0.6; margin-top: 15px;">We bypass the middlemen to bring you cutting-edge tech at the most efficient price points in the market.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="titan-card" id="brands">
+            <h2>The Global Matrix</h2>
+            <ul class="brand-matrix">
+                <li class="brand-node">
+                    <img src="https://cdn-icons-png.flaticon.com/512/882/882704.png" alt="Apple Logo">
+                    <h3>APPLE</h3>
+                </li>
+                <li class="brand-node">
+                    <img src="https://cdn-icons-png.flaticon.com/512/5969/5969116.png" alt="Samsung Logo">
+                    <h3>SAMSUNG</h3>
+                </li>
+                <li class="brand-node">
+                    <img src="https://cdn-icons-png.flaticon.com/512/882/882745.png" alt="Oppo Logo">
+                    <h3>OPPO</h3>
+                </li>
+                <li class="brand-node">
+                    <img src="https://cdn-icons-png.flaticon.com/512/882/882753.png" alt="Vivo Logo">
+                    <h3>VIVO</h3>
+                </li>
+            </ul>
+        </section>
+
+        <section class="titan-card" id="acc">
+            <h2>Accessory Infrastructure</h2>
+            <ul class="acc-grid">
+                <li class="acc-card">
+                    <h3>High-Fidelity Audio</h3>
+                    <p style="opacity: 0.5;">Wireless Nodes & Hi-Res Units</p>
+                </li>
+                <li class="acc-card">
+                    <h3>Molecular Glass</h3>
+                    <p style="opacity: 0.5;">9H Shields & Lens Protectors</p>
+                </li>
+                <li class="acc-card">
+                    <h3>Carbon Enclosures</h3>
+                    <p style="opacity: 0.5;">Aramid Fiber & Silicone Guards</p>
+                </li>
+                <li class="acc-card">
+                    <h3>Hyper-Charge Nodes</h3>
+                    <p style="opacity: 0.5;">GaN Chargers & Magnetic Pads</p>
+                </li>
+            </ul>
+        </section>
+
+    </div>
+
+    <footer>
+        &copy; 2026 PS MOBILES // THE ULTIMATE AUTHORITY IN MOBILE TECH
+    </footer>
+
+    <script>
+        // --- TITAN MOTION OBSERVER ---
+        const revealOptions = { threshold: 0.15 };
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "scale(1) translateY(0)";
+                }
+            });
+        }, revealOptions);
+
+        document.querySelectorAll('.titan-card').forEach(card => {
+            card.style.opacity = "0";
+            card.style.transform = "scale(0.95) translateY(100px)";
+            card.style.transition = "all 1.2s cubic-bezier(0.16, 1, 0.3, 1)";
+            revealObserver.observe(card);
+        });
+
+        // --- MOUSE GLARE EFFECT ---
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            const nodes = document.querySelectorAll('.brand-node');
+            
+            nodes.forEach(node => {
+                const rect = node.getBoundingClientRect();
+                const nodeX = x - rect.left;
+                const nodeY = y - rect.top;
+                node.style.background = `radial-gradient(circle at ${nodeX}px ${nodeY}px, rgba(34, 211, 238, 0.1), transparent 70%)`;
+            });
+        });
+    </script>
+</body>
+</html>

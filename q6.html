@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bubble Sort</title>
+
+    <script>
+        function bubbleSort(){
+            var arr = document.getElementById("nums").value.split(",");
+            
+            for(var i = 0; i < arr.length; i++){
+                for(var j = 0; j < arr.length - 1; j++){
+                    if(parseInt(arr[j]) > parseInt(arr[j+1])){
+                        var temp = arr[j];
+                        arr[j] = arr[j+1];
+                        arr[j+1] = temp;
+                    }
+                }
+            }
+
+            document.getElementById("res").innerHTML =
+                "Sorted Array: " + arr.join(", ");
+        }
+    </script>
+</head>
+
+<body>
+
+<h3>Bubble Sort</h3>
+
+Enter numbers (comma separated):<br />
+<input type="text" id="nums" /><br /><br />
+
+<input type="button" value="Sort" onclick="bubbleSort()" />
+
+<p id="res"></p>
+
+</body>
+</html>

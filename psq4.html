@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+    <title>PS MOBILES // GCD RECURSION CORE</title>
+    <style type="text/css">
+        :root {
+            --neon: #00f2ff;
+            --bg: #050505;
+            --surface: #0a0a0a;
+            --border: rgba(0, 242, 255, 0.15);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #fff;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* --- BACKGROUND TECH GRID --- */
+        .bg-grid {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            mask-image: radial-gradient(circle, black, transparent 80%);
+        }
+
+        /* --- TERMINAL CONSOLE --- */
+        .terminal {
+            width: 600px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+            position: relative;
+        }
+
+        .terminal-header {
+            background: #111;
+            padding: 15px 25px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .dot-group { display: flex; gap: 8px; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: #333; }
+        .dot.active { background: var(--neon); box-shadow: 0 0 10px var(--neon); }
+
+        .terminal-body { padding: 40px; }
+
+        h1 {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: var(--neon);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        /* --- INPUTS --- */
+        .input-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .input-field {
+            position: relative;
+        }
+
+        .input-field label {
+            display: block;
+            font-size: 10px;
+            color: #555;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        input {
+            width: 100%;
+            background: #000;
+            border: 1px solid var(--border);
+            color: var(--neon);
+            padding: 15px;
+            font-family: 'Space Mono', monospace;
+            font-size: 1.5rem;
+            outline: none;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--neon);
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
+        }
+
+        /* --- EXECUTE BUTTON --- */
+        button {
+            width: 100%;
+            background: var(--neon);
+            color: #000;
+            border: none;
+            padding: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            filter: brightness(1.2);
+            box-shadow: 0 0 30px var(--neon);
+        }
+
+        /* --- LOG & RESULT --- */
+        #log-area {
+            margin-top: 30px;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            color: #888;
+            max-height: 150px;
+            overflow-y: auto;
+            text-align: left;
+            border-left: 2px solid #222;
+            padding-left: 15px;
+        }
+
+        .result-wrap {
+            margin-top: 20px;
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-val {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 20px var(--neon);
+        }
+
+    </style>
+    <script type="text/javascript">
+        // <![CDATA[
+
+        // THE RECURSIVE FUNCTION (AS PER QUESTION 4)
+        function GCD(x, y, stepLog) {
+            stepLog.push("CALL: GCD(" + x + ", " + y + ")");
+            
+            if (y == 0) {
+                stepLog.push("BASE CASE REACHED. RETURNING: " + x);
+                return x;
+            } else {
+                stepLog.push("RECURSING: " + y + ", " + (x % y));
+                return GCD(y, x % y, stepLog);
+            }
+        }
+
+        function initiateProcessing() {
+            var x = Math.abs(parseInt(document.getElementById('inputX').value));
+            var y = Math.abs(parseInt(document.getElementById('inputY').value));
+            var logDiv = document.getElementById('log-area');
+            var resultDiv = document.getElementById('final-res');
+            
+            if (isNaN(x) || isNaN(y)) {
+                logDiv.innerHTML = "> ERROR: PARAMETERS_NULL";
+                return;
+            }
+
+            var steps = [];
+            var finalResult = GCD(x, y, steps);
+            
+            // "More Awesome" - Sequential Logging
+            logDiv.innerHTML = "";
+            var i = 0;
+            function printStep() {
+                if (i < steps.length) {
+                    logDiv.innerHTML += "> " + steps[i] + "<br/>";
+                    i++;
+                    setTimeout(printStep, 100); // Mimics processing time
+                } else {
+                    resultDiv.innerHTML = finalResult;
+                }
+            }
+            printStep();
+        }
+
+        // ]]>
+    </script>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+
+    <div class="terminal">
+        <div class="terminal-header">
+            <div class="dot-group">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+            <div style="font-size: 9px; letter-spacing: 2px; opacity: 0.5;">RECURSION_MODULE_4.0</div>
+        </div>
+
+        <div class="terminal-body">
+            <h1>Recursive GCD Processor</h1>
+            
+            
+
+[Image of the Euclidean algorithm flowchart]
+
+
+            <div class="input-group">
+                <div class="input-field">
+                    <label>Parameter X</label>
+                    <input type="text" id="inputX" value="48" />
+                </div>
+                <div class="input-field">
+                    <label>Parameter Y</label>
+                    <input type="text" id="inputY" value="18" />
+                </div>
+            </div>
+
+            <button type="button" onclick="initiateProcessing()">Initialize Recursion</button>
+
+            <div id="log-area">
+                > Awaiting system input...
+            </div>
+
+            <div class="result-wrap">
+                <div style="font-size: 10px; color: #555;">FINAL_GREATEST_COMMON_DIVISOR</div>
+                <div class="result-val" id="final-res">00</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

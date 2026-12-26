@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master of Code | 2024-25</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #020205;
+            --panel: #0a0a12;
+            --accent: #00f2ff;
+            --accent-2: #7000ff;
+            --glass: rgba(255, 255, 255, 0.03);
+            --text: #e0e0e0;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Space Grotesk', sans-serif;
+            margin: 0;
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- Sidebar Style Quote --- */
+        .sidebar {
+            width: 350px;
+            background: var(--panel);
+            border-right: 1px solid rgba(0, 242, 255, 0.2);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .attitude-quote {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            background: linear-gradient(45deg, var(--accent), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .attitude-quote::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background: var(--accent);
+            margin-top: 20px;
+        }
+
+        /* --- Main Content --- */
+        main {
+            margin-left: 350px;
+            padding: 60px;
+            width: calc(100% - 350px);
+        }
+
+        h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 4rem;
+            margin: 0;
+            letter-spacing: -2px;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(0, 242, 255, 0.5);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        /* --- Animated Border Card --- */
+        .card {
+            position: relative;
+            background: var(--panel);
+            padding: 2px; /* For gradient border effect */
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, transparent, transparent, var(--accent));
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .card-inner {
+            background: var(--panel);
+            border-radius: 18px;
+            padding: 30px;
+            height: 100%;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.03);
+        }
+
+        .card h2 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 1.1rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        /* --- Gradient Glowing Ticks --- */
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+            flex-grow: 1;
+        }
+
+        li {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+        }
+
+        li::before {
+            content: '✦';
+            margin-right: 15px;
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--accent);
+        }
+
+        /* --- Mindblowing Buttons --- */
+        .actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-mind {
+            flex: 2;
+            background: var(--accent);
+            color: #000;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+        }
+
+        .btn-mind:hover {
+            background: #fff;
+            box-shadow: 0 0 30px var(--accent);
+        }
+
+        .btn-norm {
+            flex: 1;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .btn-norm:hover {
+            background: var(--glass);
+        }
+
+        @media (max-width: 1000px) {
+            body { flex-direction: column; }
+            .sidebar { position: relative; width: 100%; height: auto; }
+            main { margin-left: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="attitude-quote">
+            "Those who claim this is AI-made fail to see the human grit in every line of logic. I didn't just write code; I built an experience."
+        </div>
+    </aside>
+
+    <main>
+        <h1>CORE_SYSTEM.EXE</h1>
+        <p style="color: var(--accent); letter-spacing: 5px;">B.SC PRACTICAL PORTFOLIO 2024-25</p>
+
+        <div class="grid">
+            
+            <div class="card">
+                <div class="card-inner">
+                    <h2>01 // WEBPAGE ARCHITECTURE</h2>
+                    <ul>
+                        <li>Header/Body Structural integrity</li>
+                        <li>Multi-level heading hierarchy</li>
+                        <li>Nested list indentation logic</li>
+                        <li>4+ External hyperlink mapping</li>
+                    </ul>
+                    <div class="actions">
+                        <a href="psq1.html" class="btn-mind">Mindblowing UI</a>
+                        <a href="q1.html" class="btn-norm">Base</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <h2>02 // 3-COLUMN LAYOUT</h2>
+                    <ul>
+                        <li>Banner/Footer structural containment</li>
+                        <li>Navigation Button dedicated column</li>
+                        <li>Main content central rendering</li>
+                        <li>Ad-space layout positioning</li>
+                    </ul>
+                    <div class="actions">
+                        <a href="psq2.html" class="btn-mind">Mindblowing UI</a>
+                        <a href="q2.html" class="btn-norm">Base</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <h2>03 // ADVANCED CSS</h2>
+                    <ul>
+                        <li>Verdana font & #330033 hex theme</li>
+                        <li>40px Bold / 24px Underline headers</li>
+                        <li>Neon Green (#33ff33) hover triggers</li>
+                        <li>550px Paragraph/List width constraint</li>
+                    </ul>
+                    <div class="actions">
+                        <a href="psq3.html" class="btn-mind">Mindblowing UI</a>
+                        <a href="q3.html" class="btn-norm">Base</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <h2>04 // RECURSIVE GCD</h2>
+                    <ul>
+                        <li>Recursive GCD(x,y) algorithm</li>
+                        <li>XHTML document implementation</li>
+                        <li>Modulus operator logic integration</li>
+                    </ul>
+                    <div class="actions">
+                        <a href="psq4.html" class="btn-mind">Mindblowing UI</a>
+                        <a href="q4.html" class="btn-norm">Base</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <h2>05 // PERFECT NUMBERS</h2>
+                    <ul>
+                        <li>Function PERFECT logic gate</li>
+                        <li>Search range 1 to 1000 script</li>
+                    </ul>
+                    <div class="actions">
+                        <a href="psq5.html" class="btn-mind">Mindblowing UI</a>
+                        <a href="q5.html" class="btn-norm">Base</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <h2>06 // BUBBLE SORT</h2>
+                    <ul>
+                        <li>Numerical data stream input</li>
+                        <li>Ascending order sort algorithm</li>
+                    </ul>
+                    <div class="actions">
+                        <a href="psq6.html" class="btn-mind">Mindblowing UI</a>
+                        <a href="q6.html" class="btn-norm">Base</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <h2>07 // GEOMETRIC VOLUMES</h2>
+                    <ul>
+                        <li>Sphere/Cylinder/Cube math functions</li>
+                        <li>Radio button selection interface</li>
+                    </ul>
+                    <div class="actions">
+                        <a href="psq7.html" class="btn-mind">Mindblowing UI</a>
+                        <a href="q7.html" class="btn-norm">Base</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <h2>08 // STRING METHODS</h2>
+                    <ul>
+                        <li>indexOf / lastIndexOf validation</li>
+                        <li>String object split implementation</li>
+                    </ul>
+                    <div class="actions">
+                        <a href="psq8.html" class="btn-mind">Mindblowing UI</a>
+                        <a href="q8.html" class="btn-norm">Base</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <h2>09 // CANVAS DRAWING</h2>
+                    <ul>
+                        <li>onmousemove event handling</li>
+                        <li>Shift key (Red) / Ctrl key (Blue) triggers</li>
+                    </ul>
+                    <div class="actions">
+                        <a href="psq9.html" class="btn-mind">Mindblowing UI</a>
+                        <a href="q9.html" class="btn-norm">Base</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <h2>10 // DYNAMIC STYLE</h2>
+                    <ul>
+                        <li>Real-time Date/Time onclick event</li>
+                        <li>Size/Color/Font dynamic mutation</li>
+                    </ul>
+                    <div class="actions">
+                        <a href="psq10.html" class="btn-mind">Mindblowing UI</a>
+                        <a href="q10.html" class="btn-norm">Base</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PS_MOBILES // CHRONO_GLITCH_v8</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+        :root {
+            --neon-yellow: #f0ff00;
+            --dark-core: #0a0a0b;
+            --panel-bg: #141417;
+            --text-dim: #6b6b76;
+            --border: rgba(240, 255, 0, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--dark-core);
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .main-frame {
+            width: 1000px;
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            position: relative;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+        }
+
+        /* --- HEADER SECTION --- */
+        .header {
+            padding: 30px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 10px;
+            letter-spacing: 6px;
+            color: var(--neon-yellow);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--neon-yellow);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-yellow);
+        }
+
+        /* --- CORE CONTENT --- */
+        .workspace {
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper label {
+            font-size: 10px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .terminal-input {
+            width: 100%;
+            background: #000;
+            border: 1px solid var(--border);
+            padding: 25px;
+            color: #fff;
+            font-size: 2rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .terminal-input:focus {
+            border-color: var(--neon-yellow);
+            box-shadow: 0 0 20px rgba(240, 255, 0, 0.05);
+        }
+
+        /* --- TRANSPARENT RESULTS --- */
+        .methods-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .method-card {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--border);
+            padding: 25px;
+            position: relative;
+        }
+
+        .method-card::before {
+            content: "JS_METHOD";
+            position: absolute;
+            top: -8px; left: 15px;
+            font-size: 8px;
+            background: var(--panel-bg);
+            padding: 0 5px;
+            color: var(--text-dim);
+        }
+
+        .fn-call { font-size: 11px; color: var(--neon-yellow); margin-bottom: 15px; }
+        .fn-val { font-size: 1.5rem; font-weight: bold; }
+
+        /* --- DYNAMIC SPLIT ARRAY --- */
+        .split-shelf {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .word-tag {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            padding: 5px 15px;
+            font-size: 12px;
+            color: var(--neon-yellow);
+        }
+
+        /* --- THE ACCURACY INDEX MAP --- */
+        .index-map {
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            padding: 20px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .char-cell {
+            min-width: 35px;
+            height: 45px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .char-cell small { font-size: 8px; opacity: 0.3; margin-top: 4px; }
+        
+        .hit {
+            background: var(--neon-yellow) !important;
+            color: #000;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            padding: 20px 50px;
+            border-top: 1px solid var(--border);
+            font-size: 9px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-frame">
+        <div class="header">
+            <h1>STRING_ANALYSIS_CHRONO</h1>
+            <div class="status-dot"></div>
+        </div>
+
+        <div class="workspace">
+            <div class="input-wrapper">
+                <label>Terminal Input Source</label>
+                <input type="text" id="mainInput" class="terminal-input" value="aakash sabu" oninput="process()">
+            </div>
+
+            <div class="methods-grid">
+                <div class="method-card">
+                    <div class="fn-call">.indexOf('<span class="target-val">?</span>')</div>
+                    <div class="fn-val" id="res-index">--</div>
+                </div>
+                <div class="method-card">
+                    <div class="fn-call">.lastIndexOf('<span class="target-val">?</span>')</div>
+                    <div class="fn-val" id="res-last">--</div>
+                </div>
+                <div class="method-card">
+                    <div class="fn-call">.split(" ")</div>
+                    <div id="res-split" class="split-shelf">
+                        </div>
+                </div>
+            </div>
+
+            <div class="index-map" id="map">
+                </div>
+        </div>
+
+        <div class="footer">
+            Memory_Core: Active // System_Output: Verified_JS_Methods
+        </div>
+    </div>
+
+    <script>
+        function process() {
+            const str = document.getElementById('mainInput').value;
+            const target = str.charAt(0) || ""; // Dynamically find first char
+
+            // Update Labels
+            document.querySelectorAll('.target-val').forEach(el => el.innerText = target || " ");
+
+            // Execute JS Methods
+            const fIdx = str.indexOf(target);
+            const lIdx = str.lastIndexOf(target);
+            const fragments = str.split(" ");
+
+            // Render Output
+            document.getElementById('res-index').innerText = (fIdx === -1) ? "0" : fIdx;
+            document.getElementById('res-last').innerText = (lIdx === -1) ? "0" : lIdx;
+
+            // Render Split Tags
+            const shelf = document.getElementById('res-split');
+            shelf.innerHTML = "";
+            fragments.forEach(f => {
+                if(f.trim() !== "") {
+                    const tag = document.createElement('div');
+                    tag.className = 'word-tag';
+                    tag.innerText = f;
+                    shelf.appendChild(tag);
+                }
+            });
+
+            // Render Accuracy Map
+            const map = document.getElementById('map');
+            map.innerHTML = "";
+            [...str].forEach((char, i) => {
+                const cell = document.createElement('div');
+                cell.className = 'char-cell';
+                if (target !== "" && (i === fIdx || i === lIdx)) {
+                    cell.classList.add('hit');
+                }
+                cell.innerHTML = `${char === " " ? "•" : char}<small>${i}</small>`;
+                map.appendChild(cell);
+            });
+        }
+
+        // Run immediately
+        window.onload = process;
+    </script>
+</body>
+</html>

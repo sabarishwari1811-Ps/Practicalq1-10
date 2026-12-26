@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Date, Time and Style Change</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 50px;
+            background-color: #f4f4f9;
+        }
+
+        #displayArea {
+            padding: 20px;
+            border: 2px dashed #bbb;
+            background-color: white;
+            text-align: center;
+            min-width: 300px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+
+    <script>
+        function updateAndStyle() {
+            var now = new Date();
+            var element = document.getElementById("displayArea");
+
+            element.innerHTML = "Current Date & Time: <br>" + now.toLocaleString();
+
+            element.style.color = "darkmagenta";
+            element.style.fontSize = "24px";
+            element.style.fontFamily = "Courier New, monospace";
+            element.style.border = "2px solid darkmagenta";
+        }
+    </script>
+</head>
+<body>
+
+    <div id="displayArea">
+        Click the button to see the date and change my style!
+    </div>
+
+    <button onclick="updateAndStyle()">Show Date & Change Style</button>
+
+</body>
+</html>
